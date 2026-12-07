@@ -14,8 +14,8 @@
 
 仓库使用 GitHub Actions 打包静态页面，以 `notes/index.html` 作为网站主页。发布包还提供词频统计和台词检索，不会把 `node_modules` 或原始 Word 文档复制进网站。
 
-1. 在仓库 **Settings → Pages → Build and deployment** 中，将 **Source** 设为 **GitHub Actions**。
-2. 将更改推送到 `main`，或在 **Actions → Deploy GitHub Pages → Run workflow** 手动发布。
+1. 首次发布前，在仓库 **Settings → Pages → Build and deployment** 中，将 **Source** 设为 **GitHub Actions**。Pages 站点需要在仓库设置中启用；工作流不会用 `GITHUB_TOKEN` 自动创建它。
+2. 将更改推送到 `main`，或在 **Actions → Deploy Friends Pages → Run workflow** 手动发布。
 
 ## 本地预览
 

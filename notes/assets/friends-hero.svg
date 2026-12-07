@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="260" viewBox="0 0 1600 260">
+  <defs>
+    <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F3DCBA" stop-opacity="0.82"/>
+      <stop offset="0.62" stop-color="#EFD3AD" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#E7C79E" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFD79B" stop-opacity="0.42"/>
+      <stop offset="0.6" stop-color="#FFD79B" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#FFD79B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFF6E3" stop-opacity="0.48"/>
+      <stop offset="1" stop-color="#FFF6E3" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="260" fill="url(#wash)"/>
+  <circle cx="800" cy="150" r="230" fill="url(#sun)"/>
+
+  <!-- 老友记海报 -->
+  <g opacity="0.82">
+    <rect x="406" y="26" width="250" height="84" rx="3" fill="#F8EAD3" stroke="#7B4A2C" stroke-opacity="0.4" stroke-width="2"/>
+    <rect x="414" y="34" width="234" height="68" rx="1" fill="none" stroke="#7B4A2C" stroke-opacity="0.16" stroke-width="1"/>
+    <text x="531" y="70" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="bold" letter-spacing="8" fill="#6B3E26" opacity="0.82">FRIENDS</text>
+    <g opacity="0.55">
+      <circle cx="442" cy="86" r="3" fill="#C4593B"/>
+      <circle cx="470" cy="86" r="3" fill="#D9A441"/>
+      <circle cx="498" cy="86" r="3" fill="#6E8B58"/>
+      <circle cx="526" cy="86" r="3" fill="#4F7F8C"/>
+      <circle cx="554" cy="86" r="3" fill="#8A6A9E"/>
+      <circle cx="582" cy="86" r="3" fill="#C4593B"/>
+    </g>
+  </g>
+
+  <!-- 莫妮卡家门框 -->
+  <g transform="rotate(-3 128 108)" opacity="0.6">
+    <rect x="62" y="26" width="132" height="164" rx="4" fill="#E4B14C" stroke="#8B5A32" stroke-opacity="0.4" stroke-width="2"/>
+    <rect x="80" y="44" width="96" height="128" rx="2" fill="#D7E4E3" stroke="#5F7E88" stroke-opacity="0.45" stroke-width="3"/>
+    <circle cx="128" cy="108" r="10" fill="none" stroke="#5F7E88" stroke-opacity="0.5" stroke-width="3"/>
+    <circle cx="128" cy="108" r="4" fill="#5F7E88" opacity="0.3"/>
+  </g>
+
+  <!-- 橙色沙发 -->
+  <g>
+    <ellipse cx="520" cy="223" rx="250" ry="16" fill="#8B5A32" opacity="0.10"/>
+    <path d="M258 206 L258 139 Q258 118 279 118 L716 118 Q737 118 737 139 L737 206" fill="#C2663D"/>
+    <path d="M240 206 L240 164 Q240 144 260 144 L276 144 L276 206" fill="#B95C35"/>
+    <path d="M721 144 L737 144 Q757 144 757 164 L757 206" fill="#B95C35"/>
+    <path d="M276 162 L721 162 L721 206 L276 206 Z" fill="#CE7147"/>
+    <path d="M276 162 Q276 142 296 142 L392 142 L392 162" fill="#E08A5E"/>
+    <path d="M400 162 L500 142 Q520 142 520 162" fill="#E08A5E"/>
+    <path d="M528 162 L628 142 Q648 142 648 162" fill="#E08A5E"/>
+    <path d="M656 162 Q656 142 676 142 L721 142 L721 162" fill="#E08A5E"/>
+    <path d="M276 188 L721 188" stroke="#9C4D2C" stroke-opacity="0.30" stroke-width="2"/>
+    <rect x="294" y="132" width="52" height="44" rx="7" fill="#D9A441" transform="rotate(-8 320 154)"/>
+    <rect x="672" y="130" width="50" height="46" rx="7" fill="#7F8B55" transform="rotate(7 697 153)"/>
+    <path d="M292 206 L292 220 M704 206 L704 220" stroke="#7B4A2C" stroke-width="5"/>
+  </g>
+
+  <!-- 茶几与咖啡 -->
+  <g>
+    <ellipse cx="592" cy="219" rx="116" ry="14" fill="#8B5A32" opacity="0.10"/>
+    <ellipse cx="592" cy="190" rx="108" ry="23" fill="#9A6740"/>
+    <ellipse cx="592" cy="184" rx="108" ry="21" fill="#B98352"/>
+    <path d="M512 196 L522 228 M672 196 L662 228" stroke="#7B4A2C" stroke-width="4"/>
+    <ellipse cx="632" cy="179" rx="22" ry="8" fill="#F4E4C9"/>
+    <path d="M615 178 L620 197 Q632 203 644 197 L649 178" fill="#FDF6E8" stroke="#9A6740" stroke-width="1.5"/>
+    <path d="M649 181 Q660 181 659 190 Q658 198 646 197" fill="none" stroke="#9A6740" stroke-width="1.5"/>
+    <path d="M625 165 Q630 155 625 145 M638 165 Q643 155 638 145" fill="none" stroke="#9A6740" stroke-opacity="0.45" stroke-width="1.5"/>
+  </g>
+
+  <!-- 拱窗与纽约天际线 -->
+  <g>
+    <path d="M918 186 L918 100 Q918 34 1000 34 Q1082 34 1082 100 L1082 186 Z" fill="#E8EFF0" opacity="0.55" stroke="#7B4A2C" stroke-opacity="0.38" stroke-width="3"/>
+    <g fill="#6F8195" opacity="0.30">
+      <rect x="936" y="112" width="18" height="74"/>
+      <rect x="958" y="96" width="14" height="90"/>
+      <rect x="976" y="122" width="24" height="64"/>
+      <rect x="1004" y="104" width="16" height="82"/>
+      <rect x="1024" y="128" width="22" height="58"/>
+      <rect x="1050" y="116" width="14" height="70"/>
+    </g>
+    <path d="M918 112 L1082 112 M1000 34 L1000 186" stroke="#7B4A2C" stroke-opacity="0.22" stroke-width="3"/>
+    <path d="M918 186 H1082" stroke="#7B4A2C" stroke-opacity="0.30" stroke-width="5"/>
+  </g>
+
+  <!-- Central Perk 招牌 -->
+  <g>
+    <path d="M764 18 L764 34 M850 18 L850 34" stroke="#6B4226" stroke-opacity="0.55" stroke-width="2"/>
+    <rect x="700" y="30" width="214" height="52" rx="5" fill="#2E4A3B" stroke="#6B4226" stroke-opacity="0.35" stroke-width="2"/>
+    <rect x="708" y="38" width="198" height="36" rx="2" fill="none" stroke="#E9D6B4" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="807" y="61" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="19" letter-spacing="4" fill="#F1DFC2" opacity="0.92">CENTRAL PERK</text>
+    <g fill="none" stroke="#F1DFC2" stroke-opacity="0.65" stroke-width="1.3">
+      <ellipse cx="718" cy="55" rx="8" ry="4"/>
+      <path d="M726 53 Q732 53 731 58 Q730 62 724 61"/>
+      <path d="M714 47 Q717 43 714 39 M720 47 Q723 43 720 39"/>
+    </g>
+  </g>
+
+  <!-- 地毯与地面线 -->
+  <ellipse cx="590" cy="228" rx="290" ry="18" fill="#B85C38" opacity="0.09"/>
+</svg>

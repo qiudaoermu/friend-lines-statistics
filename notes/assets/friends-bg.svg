@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#F7E6C8"/>
+      <stop offset="0.45" stop-color="#EFD2AC"/>
+      <stop offset="1" stop-color="#DFBE95"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFD79B" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#FFD79B" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#FFD79B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="windowLight" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFF8E6" stop-opacity="0.62"/>
+      <stop offset="1" stop-color="#FFF8E6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="wallpaper" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M12 0 V100 M88 0 V100" stroke="#A97445" stroke-opacity="0.052" stroke-width="2"/>
+      <path d="M50 50 l13 -13 13 13 -13 13 z" fill="none" stroke="#A97445" stroke-opacity="0.06" stroke-width="1.6"/>
+      <circle cx="50" cy="50" r="2" fill="#A97445" opacity="0.055"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#wallpaper)"/>
+
+  <!-- 左侧咖啡馆遮阳棚竖条 -->
+  <g opacity="0.075">
+    <rect x="0" y="0" width="12" height="1000" fill="#B85C38"/>
+    <rect x="24" y="0" width="12" height="1000" fill="#D9A441"/>
+    <rect x="48" y="0" width="12" height="1000" fill="#B85C38"/>
+  </g>
+
+  <!-- 柔光 -->
+  <ellipse cx="210" cy="110" rx="540" ry="420" fill="url(#windowLight)"/>
+  <ellipse cx="1450" cy="560" rx="360" ry="500" fill="url(#lampGlow)"/>
+
+  <!-- 中央拱形日出，70 年代复古海报感 -->
+  <g fill="none" stroke="#B45F36" stroke-linecap="round">
+    <path d="M500 770 A300 300 0 0 1 1100 770" stroke-opacity="0.15" stroke-width="5"/>
+    <path d="M544 770 A256 256 0 0 1 1056 770" stroke-opacity="0.10" stroke-width="3"/>
+    <path d="M588 770 A212 212 0 0 1 1012 770" stroke-opacity="0.14" stroke-width="5"/>
+  </g>
+  <g opacity="0.13" fill="#CF8742">
+    <path d="M800 730 A112 112 0 0 1 800 506 L800 730 Z"/>
+    <g stroke="#CF8742" stroke-opacity="0.5" stroke-width="2">
+      <path d="M800 470 L800 424"/>
+      <path d="M716 498 L688 462"/>
+      <path d="M884 498 L912 462"/>
+      <path d="M668 576 L624 560"/>
+      <path d="M932 576 L976 560"/>
+    </g>
+  </g>
+  <path d="M500 770 H1100" stroke="#8F5A33" stroke-opacity="0.10" stroke-width="3"/>
+
+  <!-- 远景天际线 -->
+  <g fill="#6F8195" opacity="0.11">
+    <rect x="70" y="790" width="26" height="210"/>
+    <rect x="104" y="828" width="18" height="172"/>
+    <rect x="130" y="806" width="34" height="194"/>
+    <rect x="170" y="848" width="22" height="152"/>
+    <rect x="198" y="816" width="14" height="184"/>
+    <rect x="216" y="862" width="30" height="138"/>
+    <rect x="1230" y="812" width="24" height="188"/>
+    <rect x="1262" y="846" width="16" height="154"/>
+    <rect x="1284" y="800" width="34" height="200"/>
+    <rect x="1324" y="836" width="20" height="164"/>
+    <rect x="1350" y="868" width="28" height="132"/>
+    <rect x="1386" y="826" width="14" height="174"/>
+    <rect x="1406" y="852" width="22" height="148"/>
+    <path d="M1196 1000 L1196 890 L1212 878 L1228 890 L1228 1000 Z"/>
+  </g>
+
+  <!-- 沙发线稿 -->
+  <g fill="none" stroke="#7E5533" stroke-opacity="0.17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M92 852 L92 744 Q92 720 116 720 L312 720 Q336 720 336 744 L336 852"/>
+    <path d="M78 852 L78 790 Q78 770 98 770 L112 770 L112 852"/>
+    <path d="M316 770 L330 770 Q350 770 350 790 L350 852"/>
+    <path d="M112 800 L316 800 L316 852 L112 852 Z"/>
+    <path d="M112 800 Q112 780 132 780 L176 780 L176 800"/>
+    <path d="M214 800 L258 780 Q276 780 276 800"/>
+    <path d="M112 830 L316 830"/>
+    <path d="M124 852 L124 878 M304 852 L304 878"/>
+  </g>
+
+  <!-- 咖啡杯与杯垫 -->
+  <g opacity="0.24" fill="none" stroke="#9A6A3E">
+    <ellipse cx="1262" cy="198" rx="92" ry="36" stroke-opacity="0.42" stroke-width="2"/>
+    <ellipse cx="1262" cy="196" rx="82" ry="30" stroke-opacity="0.26" stroke-width="8"/>
+    <path d="M1222 178 L1234 246 Q1262 264 1290 246 L1302 178" stroke-opacity="0.42" stroke-width="2"/>
+    <path d="M1300 190 Q1338 190 1336 216 Q1333 238 1296 236" stroke-opacity="0.30" stroke-width="2"/>
+    <path d="M1240 160 Q1246 144 1240 128 M1264 160 Q1270 144 1264 128" stroke-opacity="0.22" stroke-width="1.6"/>
+  </g>
+
+  <!-- 落地灯 -->
+  <g fill="none" stroke="#8F6238" stroke-opacity="0.15" stroke-width="3" stroke-linecap="round">
+    <path d="M1466 846 L1466 528"/>
+    <path d="M1428 846 Q1466 868 1504 846"/>
+    <path d="M1436 512 L1496 512 L1480 470 L1452 470 Z"/>
+    <path d="M1450 512 L1466 548 L1482 512"/>
+  </g>
+  <ellipse cx="1466" cy="492" rx="168" ry="132" fill="url(#lampGlow)"/>
+
+  <!-- 复古咖啡豆 -->
+  <g fill="#8F5E35" opacity="0.075">
+    <ellipse cx="430" cy="180" rx="10" ry="5.5" transform="rotate(-22 430 180)"/>
+    <ellipse cx="458" cy="166" rx="9" ry="5" transform="rotate(28 458 166)"/>
+    <ellipse cx="1128" cy="322" rx="9" ry="5" transform="rotate(-35 1128 322)"/>
+    <ellipse cx="1156" cy="338" rx="10" ry="5.5" transform="rotate(18 1156 338)"/>
+    <ellipse cx="420" cy="720" rx="9" ry="5" transform="rotate(40 420 720)"/>
+  </g>
+
+  <!-- 底部棋盘格地板 -->
+  <g opacity="0.075">
+    <g fill="#9E6138">
+      <rect x="0" y="940" width="50" height="30"/>
+      <rect x="100" y="940" width="50" height="30"/>
+      <rect x="200" y="940" width="50" height="30"/>
+      <rect x="300" y="940" width="50" height="30"/>
+      <rect x="400" y="940" width="50" height="30"/>
+      <rect x="500" y="940" width="50" height="30"/>
+      <rect x="600" y="940" width="50" height="30"/>
+      <rect x="700" y="940" width="50" height="30"/>
+      <rect x="800" y="940" width="50" height="30"/>
+      <rect x="900" y="940" width="50" height="30"/>
+      <rect x="1000" y="940" width="50" height="30"/>
+      <rect x="1100" y="940" width="50" height="30"/>
+      <rect x="1200" y="940" width="50" height="30"/>
+      <rect x="1300" y="940" width="50" height="30"/>
+      <rect x="1400" y="940" width="50" height="30"/>
+      <rect x="1500" y="940" width="50" height="30"/>
+      <rect x="50" y="970" width="50" height="30"/>
+      <rect x="150" y="970" width="50" height="30"/>
+      <rect x="250" y="970" width="50" height="30"/>
+      <rect x="350" y="970" width="50" height="30"/>
+      <rect x="450" y="970" width="50" height="30"/>
+      <rect x="550" y="970" width="50" height="30"/>
+      <rect x="650" y="970" width="50" height="30"/>
+      <rect x="750" y="970" width="50" height="30"/>
+      <rect x="850" y="970" width="50" height="30"/>
+      <rect x="950" y="970" width="50" height="30"/>
+      <rect x="1050" y="970" width="50" height="30"/>
+      <rect x="1150" y="970" width="50" height="30"/>
+      <rect x="1250" y="970" width="50" height="30"/>
+      <rect x="1350" y="970" width="50" height="30"/>
+      <rect x="1450" y="970" width="50" height="30"/>
+      <rect x="1550" y="970" width="50" height="30"/>
+    </g>
+  </g>
+
+  <!-- 左上窗格 -->
+  <g stroke="#7E5A38" stroke-opacity="0.085" stroke-width="2" fill="none">
+    <rect x="26" y="54" width="172" height="250"/>
+    <path d="M112 54 L112 304 M26 179 L198 179"/>
+  </g>
+</svg>

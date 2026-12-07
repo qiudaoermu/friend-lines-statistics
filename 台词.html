@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>老友记台词库 · Friends Scripts</title>
+<style>
+  :root{
+    --bg:#fbfaf7; --panel:#ffffff; --text:#1f2328; --muted:#6b7280;
+    --line:#e8e6e1; --accent:#b8562f; --accent-soft:#fdf1ea; --mark:#ffe58a;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px;}
+
+  /* 顶部 */
+  header.site{padding:28px 0 10px;}
+  .brand{font-size:22px;font-weight:650;letter-spacing:.2px;}
+  .brand .en{color:var(--muted);font-weight:500;font-size:13px;margin-left:10px;letter-spacing:.4px;}
+  .brand .desc{display:block;margin-top:6px;color:var(--muted);font-size:13px;font-weight:400;}
+
+  /* 吸顶区：季 + 搜索 */
+  .sticky{
+    position:sticky;top:0;z-index:20;
+    background:rgba(251,250,247,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    padding:10px 0 12px;margin-top:14px;
+  }
+  .seasons{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+  .season{
+    border:1px solid var(--line);background:var(--panel);color:var(--text);
+    padding:7px 14px;border-radius:999px;font-size:14px;cursor:pointer;
+    transition:all .15s ease;font-family:inherit;
+  }
+  .season:hover{border-color:#d3cec6;}
+  .season.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;}
+
+  .toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+  .searchbox{position:relative;flex:1 1 300px;min-width:240px;}
+  .searchbox input{
+    width:100%;padding:10px 74px 10px 34px;font-size:14px;font-family:inherit;
+    border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);
+    outline:none;transition:border-color .15s, box-shadow .15s;
+  }
+  .searchbox input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(184,86,47,.12);}
+  .searchbox .ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#9aa0a6;font-size:15px;}
+  .searchbox button{
+    position:absolute;right:8px;top:50%;transform:translateY(-50%);
+    border:none;background:transparent;color:var(--muted);font-size:13px;cursor:pointer;padding:4px 6px;border-radius:5px;
+  }
+  .searchbox button:hover{background:#f1efe9;color:var(--text);}
+  .opt{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none;}
+  .opt input{accent-color:var(--accent);}
+  .epjump{
+    padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);
+    font-size:13px;color:var(--text);font-family:inherit;cursor:pointer;outline:none;
+  }
+  .count{font-size:12.5px;color:var(--muted);white-space:nowrap;margin-left:auto;}
+  .count b{color:var(--accent);font-weight:600;}
+
+  /* 正文 */
+  main{padding:18px 0 80px;}
+  .ep-block{margin:0 0 34px;}
+  .ep-head{
+    display:flex;align-items:baseline;gap:10px;
+    padding:10px 0 8px;border-bottom:2px solid var(--line);
+    font-size:20px;font-weight:700;letter-spacing:.5px;color:var(--accent);
+  }
+  .ep-head small{font-size:12px;font-weight:400;color:var(--muted);letter-spacing:0;}
+  .sent{
+    display:grid;grid-template-columns:38px 1fr;gap:12px;
+    padding:6px 8px 6px 2px;border-bottom:1px solid #f1efeb;
+    transition:background .12s;
+  }
+  .sent:hover{background:#fffaf3;}
+  .sent .no{
+    color:#b3aaa0;font-size:11px;text-align:right;font-variant-numeric:tabular-nums;
+    padding-top:5px;user-select:none;
+  }
+  .sent .txt{font-size:16.5px;line-height:1.72;word-break:break-word;}
+  .sent .txt mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px;}
+  .sent .txt.title{color:var(--muted);font-size:13px;font-style:italic;}
+
+  .empty{display:none;padding:60px 0;text-align:center;color:var(--muted);font-size:14px;}
+
+  /* 回到顶部 */
+  .totop{
+    position:fixed;right:26px;bottom:26px;z-index:30;
+    width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+    background:var(--panel);color:var(--muted);font-size:16px;cursor:pointer;
+    box-shadow:0 2px 10px rgba(0,0,0,.06);display:none;
+  }
+  .totop:hover{color:var(--accent);border-color:var(--accent);}
+
+  footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--muted);font-size:12.5px;}
+  footer a{color:var(--accent);text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+
+  @media (max-width:640px){
+    .wrap{padding:0 14px;}
+    .sent{grid-template-columns:26px 1fr;gap:8px;}
+    .sent .txt{font-size:15.5px;}
+    .count{margin-left:0;width:100%;text-align:right;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <div class="brand">老友记台词库<span class="en">FRIENDS · SCRIPTS</span>
+      <span class="desc">第一至九季全本台词，按季浏览，支持全文搜索与高亮。</span>
+    </div>
+  </header>
+
+  <div class="sticky">
+    <nav class="seasons" id="seasons"></nav>
+    <div class="toolbar">
+      <div class="searchbox">
+        <span class="ico">⌕</span>
+        <input id="q" type="search" placeholder="在当前季内搜索台词，例如 winked、Monica、coffee…" autocomplete="off" spellcheck="false" />
+        <button id="clear" type="button" title="清空搜索">清空</button>
+      </div>
+      <label class="opt"><input type="checkbox" id="only" /> 只看匹配句</label>
+      <select class="epjump" id="epjump" title="跳转到指定集"></select>
+      <div class="count" id="count"></div>
+    </div>
+  </div>
+
+  <main id="content"></main>
+  <div class="empty" id="empty"></div>
+
+  <footer>
+    数据来源：本仓库 <code>scripts/第X季.json</code> · 更新数据请运行 <code>node build-lines.js</code> ·
+    <a href="index.html">前往词频统计页 →</a>
+  </footer>
+</div>
+
+<button class="totop" id="totop" title="回到顶部">↑</button>
+
+<script src="scripts/data/manifest.js"></script>
+<script>
+(function(){
+  var SEASONS = window.__SEASONS__ || [];
+  var cache = {};                 // 已加载的季数据
+  var state = { season: null, q: '', only: false };
+
+  var elSeasons = document.getElementById('seasons');
+  var elQ = document.getElementById('q');
+  var elClear = document.getElementById('clear');
+  var elOnly = document.getElementById('only');
+  var elEp = document.getElementById('epjump');
+  var elCount = document.getElementById('count');
+  var elContent = document.getElementById('content');
+  var elEmpty = document.getElementById('empty');
+  var elTop = document.getElementById('totop');
+
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+
+  // 高亮：按原文切片转义，避免二次转义问题
+  function highlight(text, q){
+    text = String(text);
+    if (!q) return esc(text);
+    var lower = text.toLowerCase(), ql = q.toLowerCase(), out = '', i = 0, idx;
+    while ((idx = lower.indexOf(ql, i)) !== -1){
+      out += esc(text.slice(i, idx)) + '<mark>' + esc(text.slice(idx, idx + q.length)) + '</mark>';
+      i = idx + q.length;
+    }
+    return out + esc(text.slice(i));
+  }
+
+  function countHits(text, q){
+    if (!q) return 0;
+    var lower = String(text).toLowerCase(), ql = q.toLowerCase(), n = 0, i = 0, idx;
+    while ((idx = lower.indexOf(ql, i)) !== -1){ n++; i = idx + ql.length; }
+    return n;
+  }
+
+  function pad(n){ return n < 10 ? '0' + n : String(n); }
+
+  function loadSeason(name){
+    if (cache[name]) return Promise.resolve(cache[name]);
+    return new Promise(function(resolve, reject){
+      var s = document.createElement('script');
+      s.src = 'scripts/data/' + name + '.js';
+      s.onload = function(){
+        var data = (window.__SCRIPTS__ || {})[name];
+        if (!data){ reject(new Error('数据为空：' + name)); return; }
+        cache[name] = data;
+        resolve(data);
+      };
+      s.onerror = function(){ reject(new Error('加载失败：scripts/data/' + name + '.js')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function renderSeasons(){
+    elSeasons.innerHTML = '';
+    SEASONS.forEach(function(s){
+      var b = document.createElement('button');
+      b.className = 'season' + (s.name === state.season ? ' active' : '');
+      b.type = 'button';
+      b.textContent = s.name;
+      b.title = s.short + ' · ' + s.episodes + ' 集 · ' + s.sentences + ' 句';
+      b.onclick = function(){ switchSeason(s.name); };
+      elSeasons.appendChild(b);
+    });
+  }
+
+  function renderEpJump(eps){
+    elEp.innerHTML = '<option value="all">全部集数</option>' +
+      eps.map(function(e){ return '<option value="' + e + '">E' + pad(e) + '</option>'; }).join('');
+  }
+
+  function switchSeason(name){
+    if (state.season === name) return;
+    state.season = name;
+    renderSeasons();
+    elContent.innerHTML = '<div style="padding:40px 0;color:#6b7280;font-size:13px;">正在加载 ' + esc(name) + ' 台词…</div>';
+    elEmpty.style.display = 'none';
+    loadSeason(name).then(function(data){
+      var eps = [];
+      data.forEach(function(s){ if (eps.indexOf(s.ep) === -1) eps.push(s.ep); });
+      eps.sort(function(a, b){ return a - b; });
+      renderEpJump(eps);
+      elEp.value = 'all';
+      draw(data, eps);
+    }).catch(function(err){
+      elContent.innerHTML = '<div style="padding:40px 0;color:#b8562f;font-size:14px;">' + esc(err.message) + '</div>';
+    });
+  }
+
+  function draw(data, eps){
+    var q = state.q.trim();
+    var only = state.only && q;
+    var seasonLabel = (SEASONS.filter(function(s){ return s.name === state.season; })[0] || {}).short || '';
+
+    var matchedSent = 0, matchedHits = 0, shown = 0;
+    var parts = [];
+
+    // 先按集分组，避免重复遍历全量数据
+    var groups = {};
+    data.forEach(function(s){
+      var hits = q ? countHits(s.text, q) : 0;
+      if (hits){ matchedSent++; matchedHits += hits; }
+      if (only && !hits) return;
+      (groups[s.ep] = groups[s.ep] || []).push({ s: s, hits: hits });
+      shown++;
+    });
+
+    eps.forEach(function(ep){
+      var list = groups[ep] || [];
+      if (!list.length) return;
+
+      var rows = list.map(function(item){
+        var s = item.s;
+        var isTitle = /^Friends\s+S\d+E\d+$/i.test(s.text.trim());
+        return '<div class="sent" id="s' + s.id + '">' +
+                 '<div class="no">' + s.id + '</div>' +
+                 '<div class="txt' + (isTitle ? ' title' : '') + '">' + highlight(s.text, q) + '</div>' +
+               '</div>';
+      }).join('');
+
+      parts.push(
+        '<section class="ep-block" id="ep' + ep + '">' +
+          '<div class="ep-head">' + seasonLabel + ' E' + pad(ep) +
+            '<small>' + list.length + ' 句' + (q ? ' · 命中 ' + list.reduce(function(a, b){ return a + (b.hits ? 1 : 0); }, 0) + ' 句' : '') + '</small>' +
+          '</div>' + rows +
+        '</section>'
+      );
+    });
+
+    elContent.innerHTML = parts.join('');
+
+    if (q){
+      elCount.innerHTML = '匹配 <b>' + matchedSent + '</b> 句 · <b>' + matchedHits + '</b> 处' +
+        (only ? '（仅显示匹配句）' : '');
+    } else {
+      elCount.innerHTML = '本季 <b>' + shown + '</b> 句';
+    }
+    elEmpty.style.display = (q && only && !shown) ? 'block' : 'none';
+    elEmpty.textContent = q && only && !shown ? '没有找到包含「' + q + '」的台词。' : '';
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function redraw(){
+    var data = cache[state.season];
+    if (!data) return;
+    var eps = [];
+    data.forEach(function(s){ if (eps.indexOf(s.ep) === -1) eps.push(s.ep); });
+    eps.sort(function(a, b){ return a - b; });
+    draw(data, eps);
+  }
+
+  var timer = null;
+  elQ.addEventListener('input', function(){
+    clearTimeout(timer);
+    timer = setTimeout(function(){
+      state.q = elQ.value;
+      redraw();
+    }, 180);
+  });
+  elQ.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ elQ.value = ''; elClear.click(); } });
+  elClear.addEventListener('click', function(){
+    elQ.value = ''; state.q = ''; redraw(); elQ.focus();
+  });
+  elOnly.addEventListener('change', function(){
+    state.only = elOnly.checked; redraw();
+  });
+  elEp.addEventListener('change', function(){
+    var v = elEp.value;
+    if (v === 'all'){ window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    var target = document.getElementById('ep' + v);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  window.addEventListener('scroll', function(){
+    elTop.style.display = window.scrollY > 600 ? 'block' : 'none';
+  });
+  elTop.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  // 初始化
+  renderSeasons();
+  if (SEASONS.length){
+    switchSeason(SEASONS[0].name);
+  } else {
+    elContent.innerHTML = '<div style="padding:40px 0;color:#b8562f;">未找到季数据，请先运行 node build-lines.js</div>';
+  }
+})();
+</script>
+</body>
+</html>
